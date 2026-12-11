@@ -164,11 +164,16 @@ em{font-style:normal}
 .nav__links a.is-active{color:var(--accent)}
 .nav__actions{display:flex;align-items:center;gap:10px;flex:none}
 
-.burger{width:44px;height:44px;display:none;place-items:center;border-radius:10px;border:1px solid var(--line-2)}
-.burger i{display:block;width:18px;height:1.6px;background:var(--text);transition:transform .3s var(--ease),opacity .2s}
-.burger i:first-child{margin-bottom:5px}
-.burger[aria-expanded="true"] i:first-child{transform:translateY(3.3px) rotate(45deg)}
-.burger[aria-expanded="true"] i:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+.burger{position:relative;width:44px;height:44px;display:none;border-radius:10px;border:1px solid var(--line-2)}
+.burger i{
+  position:absolute;left:50%;top:50%;width:18px;height:1.6px;margin:0;
+  background:var(--text);border-radius:1px;
+  transition:transform .3s var(--ease);
+}
+.burger i:first-child{transform:translate(-50%,-4px)}
+.burger i:last-child{transform:translate(-50%,4px)}
+.burger[aria-expanded="true"] i:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
 
 .drawer{
   position:fixed;inset:var(--nav-h) 0 0;z-index:55;
@@ -545,8 +550,10 @@ em{font-style:normal}
 
 /* ---------- 11. 浮层 ---------- */
 .sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(0px,3vw,32px)}
-.sheet__backdrop{position:absolute;inset:0;background:rgba(4,4,5,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .3s both}
+.sheet__backdrop{position:absolute;inset:0;background:rgba(4,4,5,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet__panel:focus,.sheet__panel:focus-visible{outline:none}
+.theater__stage:focus,.theater__stage:focus-visible{outline:none}
 .sheet__panel{
   position:relative;width:min(1000px,100%);max-height:min(90svh,860px);
   background:var(--ink-2);border:1px solid var(--line-2);border-radius:var(--r-lg);
@@ -596,7 +603,7 @@ em{font-style:normal}
 .sheet__pager .btn{flex:1}
 
 .theater{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px)}
-.theater__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.94);animation:fade .3s both}
+.theater__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.95)}
 .theater__stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%;max-height:100%}
 .theater__stage video{
   max-width:min(96vw,560px);max-height:84svh;width:auto;height:auto;
