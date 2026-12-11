@@ -9,6 +9,10 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var isTouchDevice = window.matchMedia('(hover: none)').matches ||
+                      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  // 手机 / 窄屏用体积更小的视频，避免首次加载卡住
+  var compact = isTouchDevice || window.innerWidth <= 820;
   var byId = {};
   D.projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -68,6 +72,14 @@
   var reelProg = $('#reelProg');
   var reelStarted = false;
 
+  var reelPosterHidden = false;
+  function hideReelPoster() {
+    if (reelPosterHidden) return;
+    reelPosterHidden = true;
+    var bg = document.getElementById('reelPoster');
+    if (bg) bg.style.opacity = '0';
+  }
+
   function markReel(state) {
     var playing = state === 'playing';
     reel.classList.toggle('is-playing', playing);
@@ -93,18 +105,20 @@
 
   function initReel() {
     if (!reel || !reelVideo) return;
-    reelVideo.src = 'assets/video/reel.mp4';
+
+    reelVideo.preload = compact ? 'none' : 'metadata';
+    reelVideo.src = compact ? 'assets/video/reel-m.mp4' : 'assets/video/reel.mp4';
     reelVideo.muted = true;
     markReel('paused');
 
-    reelVideo.addEventListener('playing', function () { markReel('playing'); });
+    reelVideo.addEventListener('playing', function () { markReel('playing'); hideReelPoster(); });
     reelVideo.addEventListener('pause', function () { markReel('paused'); });
 
     var saveData = navigator.connection && navigator.connection.saveData;
     var slow = navigator.connection && /2g/.test(navigator.connection.effectiveType || '');
 
-    // 只在首屏可见且网络允许时自动静音播放
-    if (!reduceMotion && !saveData && !slow && 'IntersectionObserver' in window) {
+    // 桌面端才自动静音播放；手机端保持封面，点一下再加载，省流量也不卡
+    if (!compact && !reduceMotion && !saveData && !slow && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting && !reelStarted) { reelStarted = true; reelPlay(); }
@@ -116,6 +130,7 @@
     }
 
     reelVideo.addEventListener('timeupdate', function () {
+      if (reelVideo.currentTime > 0.05) hideReelPoster();
       var d = reelVideo.duration || 1;
       var pct = (reelVideo.currentTime / d) * 100;
       reelProg.querySelector('i').style.width = pct + '%';
@@ -295,7 +310,7 @@
     media.style.backgroundImage = 'url("' + p.poster + '")';
 
     sheetVideo.poster = p.poster;
-    sheetVideo.src = p.video;
+    sheetVideo.src = compact ? p.video.replace(/\.mp4$/, '-m.mp4') : p.video;
     sheetVideo.currentTime = 0;
 
     showOverlay(sheet);
