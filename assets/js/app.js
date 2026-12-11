@@ -43,7 +43,6 @@
         return t.trim();
       }).join(' <span class="slash">/</span> ');
     }
-    var hl = $('.hero__lede'); if (hl) hl.innerHTML = p.lede.replace('，', '，<br class="br-m">');
     var hs = $('.hero__sub'); if (hs) hs.textContent = p.ledeSub;
     var hm = $('.hero__meta');
     if (hm) {
