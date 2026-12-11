@@ -37,13 +37,18 @@
     $$('.hero__title').forEach(function (n) { n.textContent = p.name; });
     var bn = $('.brand__name'); if (bn) bn.textContent = p.name;
     var bm = $('.brand__mark'); if (bm) bm.textContent = p.name.slice(0, 1);
-    var hr = $('.hero__role'); if (hr) hr.innerHTML = '短视频剪辑 <span class="slash">/</span> 后期';
+    var hr = $('.hero__role');
+    if (hr) {
+      hr.innerHTML = p.role.split('/').map(function (t) {
+        return t.trim();
+      }).join(' <span class="slash">/</span> ');
+    }
     var hl = $('.hero__lede'); if (hl) hl.innerHTML = p.lede.replace('，', '，<br class="br-m">');
     var hs = $('.hero__sub'); if (hs) hs.textContent = p.ledeSub;
     var hm = $('.hero__meta');
     if (hm) {
       hm.innerHTML = '<b>0' + D.projects.length + '</b> 支精选作品<i aria-hidden="true"></i>' +
-        p.crafts.map(function (c) { return c.replace('短视频', '').replace('合集', '合集'); }).join(' · ');
+        p.crafts.join(' · ');
     }
     var y = $('#year'); if (y) y.textContent = p.year;
     document.title = p.name + ' · 短视频剪辑作品集';
@@ -399,18 +404,21 @@
     if (!box) return;
     box.innerHTML = '';
 
-    if (D.experience && D.experience.length) {
-      box.appendChild(h('p', 'tl__group-title', '工作经历'));
-      box.appendChild(buildTimeline(D.experience));
-    } else {
-      box.appendChild(placeholderBlock('工作经历', [
-        ['公司 / 团队'], ['岗位'], ['起止时间'], ['一句话成果']
-      ], '这一段由本人补充，未提供的信息不会出现在这里。'));
-    }
+    var edu = D.education || [];
+    var exp = D.experience || [];
 
-    if (D.education && D.education.length) {
+    if (edu.length) {
       box.appendChild(h('p', 'tl__group-title', '教育背景'));
-      box.appendChild(buildTimeline(D.education));
+      box.appendChild(buildTimeline(edu));
+    }
+    if (exp.length) {
+      box.appendChild(h('p', 'tl__group-title', '培训经历'));
+      box.appendChild(buildTimeline(exp));
+    }
+    if (!edu.length && !exp.length) {
+      box.appendChild(placeholderBlock('教育与培训', [
+        ['学校 / 机构'], ['专业 / 方向'], ['起止时间']
+      ], '这一段由本人补充，未提供的信息不会出现在这里。'));
     }
   }
 
@@ -486,7 +494,7 @@
     var pl = $('#pluginList');
     if (pl) {
       pl.innerHTML = '';
-      D.plugins.forEach(function (n) { pl.appendChild(h('li', null, n)); });
+      (D.certs || []).forEach(function (n) { pl.appendChild(h('li', null, n)); });
     }
   }
 

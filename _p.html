@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>江名琱 · 短视频剪辑作品集</title>
+<meta name="description" content="江名琱的剪辑作品集：口播短视频、地方特产合集、产品氛围片与 AI 短剧。">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="江名琱 · 短视频剪辑作品集">
+<meta property="og:description" content="镜前的人不是我，成片是我做的。">
+<meta property="og:image" content="assets/img/reel.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/reel.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.hero{min-height:0!important;padding-top:120px!important;padding-bottom:60px!important}.nav{position:absolute!important}</style></head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#work">跳到作品</a>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#home" aria-label="回到首页">
+      <span class="brand__mark">江</span>
+      <span class="brand__text">
+        <span class="brand__name">江名琱</span>
+        <span class="brand__role">剪辑 / AI</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#work">精选项目</a>
+      <a href="#about">关于我</a>
+      <a href="#experience">教育与培训</a>
+      <a href="#skills">技能与软件</a>
+      <a href="#resume">简历</a>
+      <a href="#contact">联系</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--tiny btn--ghost nav__dl" href="assets/resume/JiangMingdiao-Resume.pdf" download>下载简历</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="打开菜单">
+        <i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 移动端抽屉 ================= -->
+<div class="drawer" id="drawer" hidden>
+  <nav class="drawer__nav" aria-label="移动导航">
+    <a href="#work"><span>01</span>精选项目</a>
+    <a href="#about"><span>02</span>关于我</a>
+    <a href="#experience"><span>03</span>教育与培训</a>
+    <a href="#skills"><span>04</span>技能与软件</a>
+    <a href="#resume"><span>05</span>单页简历</a>
+    <a href="#contact"><span>06</span>联系方式</a>
+  </nav>
+  <a class="btn btn--primary btn--block" href="assets/resume/JiangMingdiao-Resume.pdf" download>下载简历 PDF</a>
+</div>
+
+<main id="home">
+
+  <!-- ================= 01 首屏 ================= -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="live" aria-hidden="true"></span>SHOWREEL 2026<span class="eyebrow__sep">/</span>剪辑 · AI 短剧</p>
+
+        <h1 class="hero__title">江名琱</h1>
+
+        <p class="hero__role">短视频剪辑 <span class="slash">/</span> 后期</p>
+
+        <p class="hero__lede">镜前的人不是我，<br class="br-m">成片是我做的。</p>
+
+        <p class="hero__sub">把一条口播素材剪成三秒能留住人的内容：控节奏、压字幕、做包装、修声音。</p>
+
+        <ul class="chips" id="heroCrafts" aria-label="擅长的剪辑类型"></ul>
+
+        <div class="cta">
+          <button class="btn btn--primary" id="watchReel" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            观看作品
+          </button>
+          <a class="btn btn--ghost" href="#work">查看项目</a>
+          <a class="btn btn--ghost" href="assets/resume/JiangMingdiao-Resume.pdf" download>下载简历</a>
+        </div>
+
+        <p class="hero__meta"><b>05</b> 支精选作品<i aria-hidden="true"></i>口播 · 合集 · 产品 · 混剪</p>
+      </div>
+
+      <div class="hero__stage">
+        <div class="reel" id="reel">
+          <div class="reel__frame">
+            <video id="reelVideo"
+                   poster="assets/img/reel.jpg"
+                   muted loop playsinline webkit-playsinline x5-playsinline
+                   preload="metadata" disablepictureinpicture
+                   aria-label="作品集混剪，默认静音播放"></video>
+            <div class="reel__scrim" aria-hidden="true"></div>
+
+            <button class="reel__huge" id="reelPlay" type="button" aria-label="播放混剪">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
+
+            <span class="reel__tag">SHOWREEL<span aria-hidden="true">·</span>00:24</span>
+
+            <div class="reel__bar">
+              <button class="reel__btn" data-reel="toggle" type="button" aria-label="暂停">
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+              <div class="reel__prog" id="reelProg" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <i></i>
+              </div>
+              <button class="reel__btn" data-reel="mute" type="button" aria-label="开启声音">
+                <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-.5 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5-.5a5 5 0 0 1 0 7M17.8 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <button class="reel__btn" data-reel="full" type="button" aria-label="全屏观看">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 02 精选项目 ================= -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-index">01</span>
+        <h2 class="sec-title">精选项目</h2>
+        <p class="sec-desc">05 支成片全部来自真实交付。点开任意一条，可以看完整片和我的剪辑思路。</p>
+      </header>
+      <div class="grid" id="projectGrid"></div>
+      <p class="grid__note">电脑端悬停可预览，手机端点开后播放。</p>
+    </div>
+  </section>
+
+  <!-- ================= 03 关于我 ================= -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <header class="sec-head">
+        <span class="sec-index">02</span>
+        <h2 class="sec-title">关于我</h2>
+      </header>
+
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="about__lead">我做竖屏短视频的后期，合作的是达人账号，<em>我不出镜</em>。</p>
+          <div id="aboutBody"></div>
+          <blockquote class="about__quote">
+            <span class="qmark" aria-hidden="true">“</span>
+            <p id="aboutQuote"></p>
+          </blockquote>
+        </div>
+
+        <aside class="about__facts">
+          <div class="factcard">
+            <h3 class="factcard__title">作品里的我</h3>
+            <dl id="aboutFacts"></dl>
+            <p class="factcard__note">以上仅描述可被作品验证的部分。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 工作经历 ================= -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-index">03</span>
+        <h2 class="sec-title">教育与培训</h2>
+        <p class="sec-desc">本科课程方向，以及人工智能训练师培训。均为真实经历，按时间倒序。</p>
+      </header>
+      <div id="expTimeline"></div>
+    </div>
+  </section>
+
+  <!-- ================= 05 技能与软件 ================= -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-index">04</span>
+        <h2 class="sec-title">专业技能与使用软件</h2>
+        <p class="sec-desc">每条技能都能对应到上面的作品，点标签可以直接跳到对应片子。</p>
+      </header>
+
+      <div class="skills" id="skillGrid"></div>
+
+      <div class="tools">
+        <div class="tools__col">
+          <h3 class="tools__title">主力软件</h3>
+          <ul class="sw" id="softwareList"></ul>
+        </div>
+        <div class="tools__col">
+          <h3 class="tools__title">证书与语言</h3>
+          <ul class="plugs" id="pluginList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 单页简历 ================= -->
+  <section class="section section--paper" id="resume">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-index">05</span>
+        <h2 class="sec-title">单页简历</h2>
+        <p class="sec-desc">一页纸版本，可直接下载 PDF 发给 HR。</p>
+      </header>
+
+      <div class="resume-shell">
+        <div class="paper" id="resumePaper"></div>
+        <div class="resume-side">
+          <a class="btn btn--primary btn--block" href="assets/resume/JiangMingdiao-Resume.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            下载 PDF 简历
+          </a>
+          <a class="btn btn--ghost btn--block" href="assets/resume/JiangMingdiao-Resume.pdf" target="_blank" rel="noopener">在新标签查看</a>
+          <p class="resume-side__note">PDF 为 A4 单页，可直接打印或投递。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 联系方式 ================= -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-index">06</span>
+        <h2 class="sec-title">联系方式</h2>
+        <p class="sec-desc">看作品顺眼的话，随时找我聊。</p>
+      </header>
+      <div class="contact" id="contactRows"></div>
+      <p class="contact__foot">© <span id="year">2026</span> 江名琱 · 本页作品均为本人剪辑交付案例</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= 项目详情 ================= -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <button class="sheet__close" data-close type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="sheet__scroll">
+      <div class="sheet__media" id="sheetMedia">
+        <video id="sheetVideo" controls playsinline webkit-playsinline x5-playsinline preload="none" poster=""></video>
+      </div>
+
+      <div class="sheet__body">
+        <p class="sheet__kicker" id="sheetType"></p>
+        <h2 class="sheet__title" id="sheetTitle"></h2>
+        <p class="sheet__summary" id="sheetSummary"></p>
+
+        <dl class="sheet__meta">
+          <div><dt>时长</dt><dd id="sheetDuration"></dd></div>
+          <div><dt>职责</dt><dd id="sheetRole"></dd></div>
+          <div><dt>年份</dt><dd id="sheetYear"></dd></div>
+        </dl>
+
+        <div class="sheet__detail">
+          <h3>剪辑思路</h3>
+          <ul id="sheetPoints"></ul>
+        </div>
+
+        <ul class="sheet__tags" id="sheetTags"></ul>
+
+        <div class="sheet__pager">
+          <button class="btn btn--ghost btn--sm" id="sheetPrev" type="button">← 上一个</button>
+          <button class="btn btn--ghost btn--sm" id="sheetNext" type="button">下一个 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 混剪观看 ================= -->
+<div class="theater" id="theater" hidden>
+  <div class="theater__backdrop" data-close></div>
+  <button class="theater__close" data-close type="button" aria-label="关闭">关闭</button>
+  <div class="theater__stage" tabindex="-1">
+    <video id="theaterVideo" controls playsinline webkit-playsinline x5-playsinline
+           poster="assets/img/reel.jpg" preload="none"></video>
+  </div>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:40px 0">本站作品区需要开启 JavaScript 才能播放视频。</div>
+</noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/resume.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
